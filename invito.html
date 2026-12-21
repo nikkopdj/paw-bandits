@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paw Bandits · Entra nella banda</title>
+<meta name="description" content="Un amico ti invita in Paw Bandits: dadi, colpi e una banda di animali. Gratis su App Store e Google Play.">
+<meta property="og:title" content="Entra nella mia banda su Paw Bandits">
+<meta property="og:description" content="Dadi, colpi e una banda di animali. Gratis su App Store e Google Play.">
+<meta property="og:image" content="https://nikkopdj.github.io/paw-bandits/apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --ink:#1e2340; --paper:#f4e9d4; --tomato:#e0483a; --mustard:#f0b429; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:32px 16px 56px; text-align:center; }
+  header img { width:96px; height:96px; border-radius:24px; border:4px solid var(--ink); box-shadow:0 6px 0 var(--ink); }
+  h1 { font-size:30px; line-height:1.15; margin:20px 0 8px; }
+  p { margin:8px 0; }
+  .code { margin:22px auto; padding:16px; border:3px solid var(--ink); border-radius:20px; background:#fff; box-shadow:0 5px 0 var(--ink); }
+  .code[hidden] { display:none; }
+  .code b { display:block; font-size:40px; letter-spacing:.12em; color:var(--tomato); margin:4px 0 10px; }
+  .btn { display:block; width:100%; margin:12px 0; padding:15px 18px; border:3px solid var(--ink); border-radius:16px; background:var(--mustard); color:var(--ink); font:800 18px/1.2 system-ui, sans-serif; text-decoration:none; box-shadow:0 4px 0 var(--ink); cursor:pointer; }
+  .btn.ghost { background:var(--paper); }
+  .small { font-size:14px; color:#4a4658; }
+  a { color:var(--tomato); font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="apple-touch-icon.png" alt="Paw Bandits"></header>
+  <h1>Un amico ti vuole nella sua banda</h1>
+  <p>Paw Bandits: lanci i dadi, fai colpi nelle tane dei rivali e costruisci la tua. Gratis.</p>
+
+  <div class="code" id="code" hidden>
+    <span>Codice amico</span>
+    <b id="code-value"></b>
+    <button class="btn ghost" id="copy" type="button">Copia il codice</button>
+    <p class="small">Dopo l'installazione apri il Menu del gioco e incolla il codice in "Amici": arriva un benvenuto per te e per chi ti ha invitato.</p>
+  </div>
+
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6849988445">Scarica da App Store</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.pawbandits.app">Scarica da Google Play</a>
+  <a class="btn ghost" id="open" href="pawbandits://invito/">Ho già il gioco: aprilo</a>
+
+  <p class="small">Il gioco contiene acquisti facoltativi. <a href="privacy.html">Informativa sulla privacy</a> · <a href="index.html">Supporto</a></p>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get('c') || '';
+    var code = /^[2-9A-HJKMNP-Z]{6}$/.test(raw.toUpperCase()) ? raw.toUpperCase() : '';
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var android = /Android/.test(ua);
+    var play = document.getElementById('android');
+    var open = document.getElementById('open');
+    if (code) {
+      // Su Android il codice arriva da solo all'app con l'Install Referrer di Google Play.
+      play.href += '&referrer=' + encodeURIComponent('pb_code=' + code);
+      open.href = 'pawbandits://invito/' + code;
+    } else open.hidden = true;
+    if (ios) play.hidden = true;
+    if (android) document.getElementById('ios').hidden = true;
+
+    // Il codice si mostra solo quando gli inviti sono attivi (configurazione pubblicata).
+    if (!code) return;
+    fetch('config.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (cfg) {
+        if (!cfg || !cfg.invites || !cfg.invites.enabled) return;
+        document.getElementById('code-value').textContent = code;
+        document.getElementById('code').hidden = false;
+        document.getElementById('copy').onclick = function () {
+          navigator.clipboard.writeText(code).then(function () {
+            document.getElementById('copy').textContent = 'Copiato!';
+          });
+        };
+      })
+      .catch(function () {});
+  })();
+</script>
+</body>
+</html>

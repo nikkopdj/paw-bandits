@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "paidWheel": {
+    "enabled": true,
+    "maxPerDay": 3
+  },
+  "freeWheel": {
+    "enabled": true
+  },
+  "weekendEvent": true,
+  "events": [],
+  "invites": {
+    "enabled": false,
+    "api": null,
+    "link": "https://nikkopdj.github.io/paw-bandits/invito.html"
+  },
+  "countries": {
+    "BE": {
+      "paidWheel": false,
+      "reason": "Belgio: dal 2018 la Kansspelcommissie considera le loot box a pagamento gioco d’azzardo senza licenza (legge sui giochi del 7/5/1999). Il giro gratis non ha posta."
+    },
+    "BR": {
+      "paidWheel": false,
+      "reason": "Brasile: Lei 15.211/2025 (ECA Digital), art. 20, in vigore dal 17/3/2026: vietate le loot box nei giochi a cui i minori accedono con probabilità."
+    },
+    "NL": {
+      "paidWheel": false,
+      "reason": "Paesi Bassi, per prudenza: dopo la sentenza del Raad van State del 9/3/2022 governo e parlamento chiedono un divieto delle loot box, anche nel Digital Fairness Act."
+    },
+    "KR": {
+      "paidWheel": false,
+      "freeWheel": false,
+      "reason": "Corea del Sud: app non distribuita (simulazione d’azzardo senza classificazione GRAC). Dal 22/3/2024 obbligo di probabilità esatte, danni fino al triplo."
+    },
+    "CN": {
+      "paidWheel": false,
+      "freeWheel": false,
+      "reason": "Cina: app non distribuita (serve licenza ISBN); probabilità obbligatorie dal 2017."
+    }
+  }
+}
