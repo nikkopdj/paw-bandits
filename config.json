@@ -14,6 +14,9 @@
     "api": null,
     "link": "https://nikkopdj.github.io/paw-bandits/invito.html"
   },
+  "support": {
+    "api": "https://inviti-production.up.railway.app"
+  },
   "countries": {
     "BE": {
       "paidWheel": false,
