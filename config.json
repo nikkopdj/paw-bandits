@@ -17,6 +17,11 @@
   "support": {
     "api": "https://inviti-production.up.railway.app"
   },
+  "accounts": {
+    "api": "https://inviti-production.up.railway.app",
+    "facebook": false,
+    "apple": false
+  },
   "countries": {
     "BE": {
       "paidWheel": false,
