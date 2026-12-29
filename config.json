@@ -22,6 +22,10 @@
     "facebook": true,
     "apple": false
   },
+  "social": {
+    "enabled": true,
+    "api": "https://inviti-production.up.railway.app"
+  },
   "countries": {
     "BE": {
       "paidWheel": false,
