@@ -29,8 +29,14 @@
 <body>
 <main>
   <header><img src="apple-touch-icon.png" alt="Paw Bandits"></header>
-  <h1>Un amico ti vuole nella sua banda</h1>
-  <p>Paw Bandits: lanci i dadi, fai colpi nelle tane dei rivali e costruisci la tua. Gratis.</p>
+  <h1 id="title">Un amico ti vuole nella sua banda</h1>
+  <p id="lead">Paw Bandits: giri i Rulli, fai colpi nei villaggi dei rivali e viaggi per le città d'Italia. Gratis.</p>
+
+  <div class="code" id="duel" hidden>
+    <span>Codice sfida</span>
+    <b id="duel-value"></b>
+    <p class="small">Cinque casseforti, la stessa fortuna per tutti e due: vince chi sa quando fermarsi. Installa il gioco e la sfida ti aspetta (su iPhone apri questa pagina di nuovo e tocca "Ho già il gioco").</p>
+  </div>
 
   <div class="code" id="code" hidden>
     <span>Codice amico</span>
@@ -47,26 +53,49 @@
 </main>
 <script>
   (function () {
-    var raw = new URLSearchParams(location.search).get('c') || '';
-    var code = /^[2-9A-HJKMNP-Z]{6}$/.test(raw.toUpperCase()) ? raw.toUpperCase() : '';
+    var q = new URLSearchParams(location.search);
+    var valid = function (v) { v = (v || '').toUpperCase(); return /^[2-9A-HJKMNP-Z]{6}$/.test(v) ? v : ''; };
+    var code = valid(q.get('c'));
+    var duel = valid(q.get('sfida'));
     var ua = navigator.userAgent;
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
     var android = /Android/.test(ua);
     var play = document.getElementById('android');
     var open = document.getElementById('open');
-    if (code) {
-      // Su Android il codice arriva da solo all'app con l'Install Referrer di Google Play.
-      play.href += '&referrer=' + encodeURIComponent('pb_code=' + code);
-      open.href = 'pawbandits://invito/' + code;
-    } else open.hidden = true;
+    var referrer = [];
+    if (code) referrer.push('pb_code=' + code);
+    if (duel) referrer.push('pb_duel=' + duel);
+    // Su Android codice amico e sfida arrivano da soli all'app con l'Install Referrer di Google Play.
+    if (referrer.length) play.href += '&referrer=' + encodeURIComponent(referrer.join('&'));
+    if (duel) open.href = 'pawbandits://sfida/' + duel + (code ? '?c=' + code : '');
+    else if (code) open.href = 'pawbandits://invito/' + code;
+    else open.hidden = true;
+    if (duel) {
+      document.getElementById('title').textContent = 'Ti hanno sfidato al Duello!';
+      document.getElementById('duel-value').textContent = duel;
+      document.getElementById('duel').hidden = false;
+      document.title = 'Paw Bandits · Sfida ' + duel;
+    }
     if (ios) play.hidden = true;
     if (android) document.getElementById('ios').hidden = true;
 
     // Il codice si mostra solo quando gli inviti sono attivi (configurazione pubblicata).
-    if (!code) return;
+    if (!code && !duel) return;
     fetch('config.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (cfg) {
+        // Chi ti sfida, se il server delle sfide è acceso.
+        if (duel && cfg && cfg.social && cfg.social.enabled && cfg.social.api) {
+          fetch(cfg.social.api.replace(/\/$/, '') + '/v1/duel/info?code=' + duel)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (info) {
+              if (!info || !info.from) return;
+              var who = info.from.name || 'Un amico';
+              document.getElementById('title').textContent = info.status === 'open' ? who + ' ti sfida al Duello!' : 'Sfida di ' + who;
+            })
+            .catch(function () {});
+        }
+        if (!code) return;
         if (!cfg || !cfg.invites || !cfg.invites.enabled) return;
         document.getElementById('code-value').textContent = code;
         document.getElementById('code').hidden = false;
