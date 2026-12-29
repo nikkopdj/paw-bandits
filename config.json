@@ -10,8 +10,8 @@
   "weekendEvent": true,
   "events": [],
   "invites": {
-    "enabled": false,
-    "api": null,
+    "enabled": true,
+    "api": "https://inviti-production.up.railway.app",
     "link": "https://nikkopdj.github.io/paw-bandits/invito.html"
   },
   "support": {
