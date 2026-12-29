@@ -20,7 +20,7 @@
   "accounts": {
     "api": "https://inviti-production.up.railway.app",
     "facebook": true,
-    "apple": false
+    "apple": true
   },
   "social": {
     "enabled": true,
